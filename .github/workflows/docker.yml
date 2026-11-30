@@ -57,6 +57,9 @@ jobs:
   docker_integration:
     name: Test ${{ inputs.scenario }} scenario on ${{ inputs.os_distribution }}
     runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+      id-token: write
     env:
       HAS_DTAS_APP_KEY: ${{ secrets.gh_app_private_key != '' && inputs.gh_app_client_id != '' }}
     steps:
@@ -106,6 +109,11 @@ jobs:
           repositories: |
             alfresco-deployment-test-automation-scripts
           permission-contents: read
+
+      - name: Authenticate to Cloudsmith
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@ad8cc4176bd3bb67d9dac15a6525a242ad1350ff # v19.18.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
 
       - name: Run tests
         env:

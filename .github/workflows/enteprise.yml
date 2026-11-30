@@ -124,6 +124,11 @@ jobs:
             sudo apparmor_parser -R /etc/apparmor.d/unix-chkpwd 2>/dev/null || true
           fi
 
+      - name: Authenticate to Cloudsmith
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@ad8cc4176bd3bb67d9dac15a6525a242ad1350ff # v19.18.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
+
       - name: Run tests
         env:
           MOLECULE_ROLE_IMAGE: ${{ matrix.molecule_distro.image }}
@@ -232,6 +237,11 @@ jobs:
         with:
           # avoid auth conflict when cloning DTAS during verify step
           persist-credentials: false
+
+      - name: Authenticate to Cloudsmith
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@ad8cc4176bd3bb67d9dac15a6525a242ad1350ff # v19.18.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
 
       - name: Run tests on push
         timeout-minutes: 185
