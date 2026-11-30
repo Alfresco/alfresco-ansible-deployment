@@ -23,16 +23,9 @@ if [ -z "${SECRET_KEY}" ]; then
     exit_abnormal
 fi
 
-export ANSIBLE_FORCE_COLOR=False
-export ANSIBLE_NOCOLOR=True
-export ANSIBLE_INVENTORY_UNPARSED_WARNING=False
-
 while true; do
     RANDOM_STRING=$(
-        ansible -m ansible.builtin.command \
-        -a "echo {{ lookup('password','/dev/null',chars=['ascii_letters','digits','+./#@^()[_'],length=33) }}" \
-        localhost -o \
-        | awk '{print $NF}'
+        python3 -c 'import secrets, string; c = string.ascii_letters + string.digits + "+./#@^()[_"; print("".join(secrets.choice(c) for _ in range(33)))'
     )
     # Ensure that the generated password meet simple complexity requirements
     if [[ $RANDOM_STRING =~ [A-Z] && $RANDOM_STRING =~ [a-z] && $RANDOM_STRING =~ [0-9] && $RANDOM_STRING =~ [^A-Za-z0-9] ]]; then
