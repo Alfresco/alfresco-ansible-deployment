@@ -119,9 +119,6 @@ jobs:
     name: Test ${{ matrix.scenario.name }} scenario on ${{ matrix.molecule_distro.image }}
     if: github.actor != 'dependabot[bot]'
     needs: requirements
-    permissions:
-      contents: read
-      id-token: write
     strategy:
       fail-fast: false
       matrix:
