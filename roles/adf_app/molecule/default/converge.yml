@@ -2,10 +2,10 @@
 - name: Converge
   hosts: all
   vars:
-    acc_v: 10.3.0
+    acc_v: "{{ acs_play_acc_version }}"
     acc_id: alfresco-control-center
     acc_repo: "{{ acc_repository }}"
-    adw_v: 7.3.0
+    adw_v: "{{ acs_play_adw_version }}"
     adw_id: alfresco-digital-workspace
     adw_repo: "{{ adw_repository }}"
   tasks:
@@ -17,8 +17,8 @@
           {{ '{0}/{1}/{2}/{1}-{2}.zip'.format(adw_repo, adw_id, adw_v) }}
         adf_app_src_checksum: >-
           {{ 'sha1:{0}/{1}/{2}/{1}-{2}.zip.sha1'.format(adw_repo, adw_id, adw_v) }}
-        adf_app_src_username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
-        adf_app_src_password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
+        adf_app_src_username: "{{ artifact_servers[acs_play_adw_server].username }}"
+        adf_app_src_password: "{{ artifact_servers[acs_play_adw_server].password }}"
         adf_app_version: "{{ adw_v }}"
         adf_app_configuration:
           authType: OAUTH

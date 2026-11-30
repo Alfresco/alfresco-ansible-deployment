@@ -12,8 +12,8 @@ run() {
 }
 
 for major in 23 25 26; do
-  run -e acs_play_major_version="$major"
+  run -e @archive-versions.yml -e acs_play_major_version="$major"
 done
-run -e acs_play_repository_acs_edition=Community
+run -e @archive-versions.yml -e acs_play_repository_acs_edition=Community
 run -e @newer-versions.yml -e expected_server=cloudsmith
 run -e @newer-versions.yml -e expected_server=cloudsmith -e acs_play_repository_acs_edition=Community
