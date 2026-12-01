@@ -93,7 +93,7 @@ ACS 7.x onward.
 
 | Component           | 26.3 Enterprise (Community) | 25.5 Enterprise | 23.7 Enterprise |
 |---------------------|-----------------------------|-----------------|-----------------|
-| OpenJDK             | 21.0.13.1                   | 17.0.21.1       | 17.0.21.1       |
+| OpenJDK             | 21.0.13                     | 17.0.21         | 17.0.21         |
 | Apache Tomcat       | 11.0.29                     | 10.1.62         | 10.1.62         |
 | PostgreSQL          | 17.x                        | 16.x            | 15.x            |
 | Apache ActiveMQ     | 6.2.10                      | 5.18.7          | 5.18.7          |

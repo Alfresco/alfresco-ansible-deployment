@@ -29,7 +29,7 @@ acs_play_audit_storage_version: 1.4.0
 acs_play_acc_version: 12.0.0
 acs_play_adw_version: 9.0.0
 acs_play_search_version: 2.0.22
-acs_play_java_version: 21.0.13.1+2
+acs_play_java_version: 21.0.13+9
 acs_play_search_enterprise_version: 5.10.0
 acs_play_search_community_version: 5.9.0
 acs_play_sfs_version: 4.5.0
