@@ -20,7 +20,7 @@ jobs:
         id: setup-python
 
       - name: Install python packages
-        uses: Alfresco/alfresco-build-tools/.github/actions/pipenv@v19.11.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/pipenv@v19.17.0
         with:
           python-version: ${{ steps.setup-python.outputs.python-version }}
 

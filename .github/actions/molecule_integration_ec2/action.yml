@@ -30,7 +30,7 @@ runs:
       id: setup-python
 
     - name: Install python packages
-      uses: Alfresco/alfresco-build-tools/.github/actions/pipenv@482401ef42e6503cfa54d5873f1a768a0ecb3e0e # v19.11.0
+      uses: Alfresco/alfresco-build-tools/.github/actions/pipenv@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
       with:
         python-version: ${{ steps.setup-python.outputs.python-version }}
 
@@ -40,7 +40,7 @@ runs:
         cache-name: enterprise
 
     - name: Set BRANCH_NAME
-      uses: Alfresco/alfresco-build-tools/.github/actions/get-branch-name@482401ef42e6503cfa54d5873f1a768a0ecb3e0e # v19.11.0
+      uses: Alfresco/alfresco-build-tools/.github/actions/get-branch-name@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
       with:
         sanitize: true
         max-length: 20
@@ -63,7 +63,7 @@ runs:
         echo "NEXUS_PASSWORD=${{ inputs.nexus_password }}" >> $GITHUB_ENV
 
     - name: Login to AWS
-      uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
       with:
         aws-region: ${{ inputs.aws_region }}
         role-to-assume: arn:aws:iam::372466110691:role/AlfrescoCI/alfresco-cloud-deploy
@@ -80,7 +80,7 @@ runs:
 
     - name: Refresh AWS credentials before cleanup
       if: always()
-      uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
       with:
         aws-region: ${{ inputs.aws_region }}
         role-to-assume: arn:aws:iam::372466110691:role/AlfrescoCI/alfresco-cloud-deploy
