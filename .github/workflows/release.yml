@@ -49,7 +49,6 @@ jobs:
         with:
           group-id: org.alfresco
           artifact-id: alfresco-ansible-deployment
-          # Upload host; the owner segment is part of the domain, so the path has no /hyland/.
           repository-url: https://maven.artifacts.hyland.dev/alfresco-community-releases/
           version: ${{ env.VERSION }}
           file: alfresco-ansible-deployment-${{ env.VERSION }}.zip
