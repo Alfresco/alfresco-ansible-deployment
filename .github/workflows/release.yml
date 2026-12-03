@@ -37,15 +37,21 @@ jobs:
           source: alfresco-ansible-deployment-${{ env.VERSION }}.zip
           destination: s3://${{ vars.AWS_RELEASE_ARTIFACT_UPLOAD_BUCKET }}/release/enterprise/alfresco-ansible-deployment/
 
-      - name: Publish on Nexus
+      - name: Authenticate to the Maven repository
+        if: github.event_name != 'workflow_dispatch'
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@v19.17.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
+
+      - name: Publish to the Maven repository
         uses: Alfresco/alfresco-build-tools/.github/actions/maven-deploy-file@v19.17.0
         if: github.event_name != 'workflow_dispatch'
         with:
           group-id: org.alfresco
           artifact-id: alfresco-ansible-deployment
-          repository-url: https://nexus.alfresco.com/nexus/content/repositories/releases/
+          repository-url: https://maven.artifacts.hyland.dev/alfresco-community-releases/
           version: ${{ env.VERSION }}
           file: alfresco-ansible-deployment-${{ env.VERSION }}.zip
           classifier: zip
-          maven-username: ${{ secrets.nexus_username }}
-          maven-password: ${{ secrets.nexus_password }}
+          maven-username: ${{ env.CLOUDSMITH_USERNAME }}
+          maven-password: ${{ env.CLOUDSMITH_API_KEY }}
