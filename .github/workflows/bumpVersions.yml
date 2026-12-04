@@ -125,8 +125,6 @@ jobs:
           done
 
           for version_file in .github/updatecli/updatecli_maven_v*_values.yml; do
-            # Hotfix AMPs never reach maintenance-line poms, so those lines set no branch and are bumped by hand
-            grep -q '^updatecli_amps_release_branch:' "$version_file" || continue
             echo ">>> Running updatecli_amps pipeline for version file: $version_file"
             updatecli pipeline apply --config .github/updatecli/updatecli_amps.tpl \
               -v .github/updatecli/updatecli_amps_values.yml \

@@ -216,9 +216,8 @@ Follow the checklist:
    important change. Stay tuned and check the documentation for regular status
    updates. There may also be more disruptive changes between minor versions in
    this 3.x releases.
-5. Ensure that `updatecli_amps_release_branch` in the
-   `updatecli_maven_v*_values.yml` file of the latest ACS major is set to the
-   current branch. Older majors set none, so the AMP pipeline skips them.
+5. Ensure that `updatecli_amps_release_branch` in the different
+   `updatecli_maven_*.yml` files is set to the current branch.
 6. Run the [updatecli
    workflow](https://github.com/Alfresco/alfresco-ansible-deployment/actions/workflows/bumpVersions.yml)
    against an existing branch to push bumps there or against `master` to push
@@ -226,9 +225,6 @@ Follow the checklist:
 7. Manually bump components which are not yet supported by updatecli:
    * `acs_play_adw_version` in [vars/acsXX.yml](vars/)
    * `acs_play_acc_version` in [vars/acsXX.yml](vars/)
-   * `acs_play_search_community_version` in [vars/acsXX.yml](vars/)
-   * `acs_play_repository_amp_*_version` in the vars files of older ACS majors,
-     to the hotfix AMP versions
 8. Ensure that the [versions table in the main readme](docs/overview.md#versioning) has been updated
 9. Ensure that activemq, tomcat and java versions are up to date (latest patch
    version) If activemq needs minor bump for latest release bump also the version in
