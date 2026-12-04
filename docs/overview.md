@@ -108,7 +108,7 @@ ACS 7.x onward.
 | Control Center      | 12.0.0                      | 12.0.0          | 12.0.0          |
 | Transform Router    | 4.5.0 (n/a)                 | 4.5.0           | 4.5.0           |
 | Shared File Store   | 4.5.0 (n/a)                 | 4.5.0           | 4.5.0           |
-| Sync Service        | 5.3.7 (n/a)                 | 5.3.7           | 5.3.7           |
+| Sync Service        | 5.4.0 (n/a)                 | 5.4.0           | 5.4.0           |
 | Audit Storage       | 1.4.0                       | 1.4.0           | 1.4.0           |
 | CIC Connector       | 1.0.4 (n/a)                 | 1.0.4           | 1.0.4           |
 
