@@ -1,3 +1,2 @@
 updatecli_matrix_version: 25.N
-updatecli_amps_release_branch: "release/25.5"
 ansible_version_file: vars/acs25.yml
