@@ -92,6 +92,7 @@
         dest: "{{ repository_content_folder }}/web-server/webapps/api-explorer.war"
         url_username: "{{ repository_api_explorer_artifact_username }}"
         url_password: "{{ repository_api_explorer_artifact_password }}"
+        timeout: "{{ repository_api_explorer_artifact_timeout | default(omit) }}"
   when: repository_api_explorer_enabled
 
 - name: Download war files
@@ -106,7 +107,7 @@
     owner: "{{ username }}"
     group: "{{ group_name }}"
     mode: "0644"
-    timeout: 570
+    timeout: "{{ item.timeout | default(omit) }}"
   register: repository_war_download_result
   async: 900
   no_log: true
@@ -124,7 +125,7 @@
     url_password: "{{ repository_acs_artifact_password }}"
     checksum: "{{ repository_acs_archive_checksum }}"
     mode: "0644"
-    timeout: 570
+    timeout: "{{ repository_acs_artifact_timeout | default(omit) }}"
   register: repository_distribution_download_result
   async: 1800
   poll: 0
@@ -143,7 +144,7 @@
     mode: 'u=rw,g=r,o=r'
     url_username: "{{ item.url_username }}"
     url_password: "{{ item.url_password }}"
-    timeout: 570
+    timeout: "{{ item.timeout | default(omit) }}"
   register: repository_amp_download_result
   async: 900
   when: item.enabled | default(true) # when adding additional amp no need to specify enabled
@@ -162,7 +163,6 @@
     mode: 'u=rw,g=r,o=r'
     owner: "{{ username }}"
     group: "{{ group_name }}"
-    timeout: 570
   register: repository_postgresql_download
   when: repository_jdbc_driver_class == 'org.postgresql.Driver'
   async: 900

@@ -16,6 +16,7 @@
         enterprise_releases: https://artifacts.alfresco.com/nexus/content/groups/private/org/alfresco
         username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
         password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
+        timeout: 570
       cloudsmith:
         releases: https://artifacts.hyland.dev/basic/alfresco-public/maven/org/alfresco
         enterprise_releases: https://artifacts.hyland.dev/basic/alfresco-private/maven/org/alfresco
@@ -52,7 +53,8 @@
           - url.startswith(expected_bases[expected_server][item.kind])
           - artifact_servers[server].username == expected_bases[expected_server].username
           - artifact_servers[server].password == expected_bases[expected_server].password
-        fail_msg: "{{ item.name }}: server={{ server }} url={{ url }}"
+          - artifact_servers[server].timeout | default(none) == expected_bases[expected_server].timeout | default(none)
+        fail_msg: "{{ item.name }}: server={{ server }} url={{ url }} timeout={{ artifact_servers[server].timeout | default('default') }}"
         quiet: true
       loop: "{{ components }}"
       loop_control:
