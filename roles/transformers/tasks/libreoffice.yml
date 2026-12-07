@@ -8,6 +8,7 @@
         checksum: "{{ transformers_libreoffice_archive_checksum }}"
         dest: "{{ download_location }}/libreoffice.tar.gz"
         mode: "0644"
+        timeout: 570
 
     - name: Extract libreoffice.tar.gz
       vars:

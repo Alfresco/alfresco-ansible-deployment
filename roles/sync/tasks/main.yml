@@ -13,6 +13,7 @@
     url_username: "{{ sync_zip_username | default(omit) }}"
     url_password: "{{ sync_zip_password | default(omit) }}"
     mode: "0644"
+    timeout: 570
 
 - name: Extract Sync service to {{ sync_home }}
   ansible.builtin.unarchive:
@@ -59,6 +60,7 @@
         mode: "0644"
         owner: "{{ username }}"
         group: "{{ group_name }}"
+        timeout: 570
       when: sync_jdbc_driver_class == 'org.postgresql.Driver'
 
     - name: Copy db_connector to {{ sync_home }}/service-sync/connectors folder

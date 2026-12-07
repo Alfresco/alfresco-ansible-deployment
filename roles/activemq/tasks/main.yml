@@ -20,6 +20,7 @@
     checksum: "{{ activemq_checksum }}"
     dest: "{{ activemq_download_path.path }}/apache-activemq-{{ activemq_version }}-bin.tar.gz"
     mode: "0644"
+    timeout: 570
   ignore_errors: true
 
 - name: Copy archive to target

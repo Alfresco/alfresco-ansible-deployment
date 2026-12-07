@@ -20,6 +20,7 @@
     checksum: "{{ tomcat_artifact_checksum }}"
     dest: "{{ tomcat_download_path.path }}/apache-tomcat-{{ tomcat_version }}.tar.gz"
     mode: "0644"
+    timeout: 570
   ignore_errors: true
 
 - name: Copy archive to target

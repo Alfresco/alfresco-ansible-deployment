@@ -21,6 +21,7 @@
     checksum: "sha1:{{ lookup('url', pkg_url + '.sha1') }}"
     dest: "{{ download_location }}/{{ pkg_name }}"
     mode: "0644"
+    timeout: 570
   loop: "{{ transformers_imagemagick_packages }}"
 
 - name: Install ImageMagick deb packages
