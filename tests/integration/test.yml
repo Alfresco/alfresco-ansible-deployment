@@ -16,7 +16,7 @@
         enterprise_releases: https://artifacts.alfresco.com/nexus/content/groups/private/org/alfresco
         username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
         password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
-        timeout: 570
+        timeout: 120
       cloudsmith:
         releases: https://artifacts.hyland.dev/basic/alfresco-public/maven/org/alfresco
         enterprise_releases: https://artifacts.hyland.dev/basic/alfresco-private/maven/org/alfresco

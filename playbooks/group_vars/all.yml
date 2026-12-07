@@ -56,7 +56,7 @@ artifact_servers:
     enterprise_releases: "{{ nexus_repository.enterprise_releases }}"
     username: "{{ nexus_user }}"
     password: "{{ nexus_password }}"
-    timeout: 570
+    timeout: 120
   cloudsmith:
     releases: "{{ cloudsmith_repository.releases }}"
     enterprise_releases: "{{ cloudsmith_repository.enterprise_releases }}"

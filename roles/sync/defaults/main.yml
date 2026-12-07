@@ -7,6 +7,7 @@ sync_zip_checksum: >-
   sha1:{{ sync_zip_url }}.sha1
 sync_zip_username: null
 sync_zip_password: null
+sync_zip_timeout: 120
 sync_home: "{{ binaries_folder }}/sync-service"
 sync_utils: []
 sync_environment:

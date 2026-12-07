@@ -43,8 +43,11 @@ jobs:
     steps:
       - name: Check if nexus secrets are available
         id: check-secrets
+        env:
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME_READ_ONLY }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD_READ_ONLY }}
         run: | # pragma: allowlist secret
-          if [ -z "${{ secrets.NEXUS_USERNAME_READ_ONLY }}" ] || [ -z "${{ secrets.NEXUS_PASSWORD_READ_ONLY }}" ]; then
+          if [ -z "$NEXUS_USERNAME" ] || [ -z "$NEXUS_PASSWORD" ]; then
             echo "NEXUS_USERNAME_READ_ONLY or NEXUS_PASSWORD_READ_ONLY is missing"
             echo "secrets-available=false" >> $GITHUB_OUTPUT
             exit 0
