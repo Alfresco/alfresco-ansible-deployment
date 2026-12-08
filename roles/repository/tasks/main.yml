@@ -449,13 +449,14 @@
   loop_control:
     label: "{{ item.item.url | basename }}"
 
+# timeout is left out because it can hold ansible's omit placeholder, which changes on every run
 - name: Generate checksum of current amps configuration
   ansible.builtin.set_fact:
     repository_current_amps_checksum: >-
       {{
         (repository_amp_downloads + repository_extra_amp_downloads)
         | map('dict2items')
-        | map('rejectattr', 'key', 'match', 'url_(username|password)')
+        | map('rejectattr', 'key', 'match', '(url_username|url_password|timeout)$')
         | map('items2dict')
         | to_json
         | hash('sha256')
