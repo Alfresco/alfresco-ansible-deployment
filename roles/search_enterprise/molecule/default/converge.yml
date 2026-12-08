@@ -29,6 +29,10 @@
         transformers_pdf_repository: "{{ acs_play_transformers_pdf_repository }}"
         transformers_imagemagick_repository: "{{ acs_play_transformers_imagemagick_repository }}"
         transformers_aio_repository: "{{ acs_play_transformers_aio_repository }}"
+        transformers_libreoffice_archive_timeout: "{{ artifact_servers.archive.timeout }}"
+        transformers_pdf_archive_timeout: "{{ artifact_servers[acs_play_transformers_pdf_server].timeout | default(omit) }}"
+        transformers_imagemagick_timeout: "{{ artifact_servers.archive.timeout }}"
+        transformers_aio_archive_timeout: "{{ artifact_servers[acs_play_transformers_aio_server].timeout | default(omit) }}"
 
     - name: "Include t-router"
       ansible.builtin.include_role:
@@ -45,4 +49,5 @@
         elasticsearch_host: "{{ ansible_hostname }}"
         search_enterprise_zip_username: "{{ molecule_nexus_username }}"
         search_enterprise_zip_password: "{{ molecule_nexus_password }}"
+        search_enterprise_zip_timeout: "{{ artifact_servers[acs_play_search_enterprise_server].timeout | default(omit) }}"
         search_enterprise_repository: "{{ acs_play_search_enterprise_repository }}"

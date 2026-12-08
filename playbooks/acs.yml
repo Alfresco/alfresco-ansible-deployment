@@ -199,14 +199,18 @@
         transformers_libreoffice_version: "{{ acs_play_transformers_libreoffice_version }}"
         transformers_libreoffice_archive_url: "{{ acs_play_transformers_libreoffice_archive_url }}"
         transformers_libreoffice_archive_checksum: "{{ acs_play_transformers_libreoffice_archive_checksum }}"
+        transformers_libreoffice_archive_timeout: "{{ artifact_servers.archive.timeout }}"
         transformers_pdf_version: "{{ acs_play_transformers_pdf_version }}"
         transformers_pdf_archive_url: "{{ acs_play_transformers_pdf_archive_url }}"
         transformers_pdf_archive_checksum: "{{ acs_play_transformers_pdf_archive_checksum }}"
+        transformers_pdf_archive_timeout: "{{ artifact_servers[acs_play_transformers_pdf_server].timeout | default(omit) }}"
         transformers_imagemagick_version: "{{ acs_play_transformers_imagemagick_version }}"
         transformers_imagemagick_repository: "{{ acs_play_transformers_imagemagick_repository }}"
+        transformers_imagemagick_timeout: "{{ artifact_servers.archive.timeout }}"
         transformers_aio_version: "{{ acs_play_transformers_aio_version }}"
         transformers_aio_archive_url: "{{ acs_play_transformers_aio_archive_url }}"
         transformers_aio_archive_checksum: "{{ acs_play_transformers_aio_archive_checksum }}"
+        transformers_aio_archive_timeout: "{{ artifact_servers[acs_play_transformers_aio_server].timeout | default(omit) }}"
         transformers_truststore_type: "{{ acs_play_default_truststore_type }}"
   post_tasks:
     - name: Update installation status file with Transformers
@@ -302,22 +306,26 @@
           dest: "{{ repository_content_folder }}/amps_repo/{{ acs_play_repository_amp_googledrive_repo_artifact_name }}.amp"
           url_username: "{{ artifact_servers[acs_play_repository_amp_googledrive_repo_server].username }}"
           url_password: "{{ artifact_servers[acs_play_repository_amp_googledrive_repo_server].password }}"
+          timeout: "{{ artifact_servers[acs_play_repository_amp_googledrive_repo_server].timeout | default(omit) }}"
         - url: "{{ acs_play_repository_amp_googledrive_share_archive_url }}"
           checksum: "sha1:{{ acs_play_repository_amp_googledrive_share_archive_url }}.sha1"
           dest: "{{ repository_content_folder }}/amps_share/{{ acs_play_repository_amp_googledrive_share_artifact_name }}.amp"
           url_username: "{{ artifact_servers[acs_play_repository_amp_googledrive_share_server].username }}"
           url_password: "{{ artifact_servers[acs_play_repository_amp_googledrive_share_server].password }}"
+          timeout: "{{ artifact_servers[acs_play_repository_amp_googledrive_share_server].timeout | default(omit) }}"
         - url: "{{ acs_play_repository_amp_device_sync_archive_url }}"
           checksum: "sha1:{{ acs_play_repository_amp_device_sync_archive_url }}.sha1"
           dest: "{{ repository_content_folder }}/amps_repo/{{ acs_play_repository_amp_device_sync_artifact_name }}.amp"
           url_username: "{{ artifact_servers[acs_play_repository_amp_device_sync_server].username }}"
           url_password: "{{ artifact_servers[acs_play_repository_amp_device_sync_server].password }}"
+          timeout: "{{ artifact_servers[acs_play_repository_amp_device_sync_server].timeout | default(omit) }}"
           enabled: "{{ acs_is_enterprise and (groups.syncservice | default([]) | length > 0) }}"
         - url: "{{ acs_play_repository_amp_aos_module_archive_url }}"
           checksum: "sha1:{{ acs_play_repository_amp_aos_module_archive_url }}.sha1"
           dest: "{{ repository_content_folder }}/amps_repo/{{ acs_play_repository_amp_aos_module_artifact_name }}.amp"
           url_username: "{{ artifact_servers[acs_play_repository_amp_aos_module_server].username }}"
           url_password: "{{ artifact_servers[acs_play_repository_amp_aos_module_server].password }}"
+          timeout: "{{ artifact_servers[acs_play_repository_amp_aos_module_server].timeout | default(omit) }}"
   tasks:
     - name: Repository Role import
       ansible.builtin.import_role:
@@ -335,8 +343,10 @@
         tomcat_version: "{{ acs_play_tomcat_version }}" # noqa: var-naming[no-role-prefix]
         repository_acs_artifact_username: "{{ artifact_servers[acs_play_repository_acs_server].username }}"
         repository_acs_artifact_password: "{{ artifact_servers[acs_play_repository_acs_server].password }}"
+        repository_acs_artifact_timeout: "{{ artifact_servers[acs_play_repository_acs_server].timeout | default(omit) }}"
         repository_api_explorer_artifact_username: "{{ artifact_servers[acs_play_repository_api_explorer_server].username }}"
         repository_api_explorer_artifact_password: "{{ artifact_servers[acs_play_repository_api_explorer_server].password }}"
+        repository_api_explorer_artifact_timeout: "{{ artifact_servers[acs_play_repository_api_explorer_server].timeout | default(omit) }}"
         repository_db_url: "{{ acs_play_computed_repo_db_url }}"
         repository_acs_is_enterprise: "{{ acs_is_enterprise }}"
         repository_index_type: "{{ acs_play_repository_index_type }}"
@@ -544,6 +554,7 @@
         search_enterprise_zip_checksum: "{{ acs_play_search_enterprise_zip_checksum }}"
         search_enterprise_zip_username: "{{ artifact_servers[acs_play_search_enterprise_server].username }}"
         search_enterprise_zip_password: "{{ artifact_servers[acs_play_search_enterprise_server].password }}"
+        search_enterprise_zip_timeout: "{{ artifact_servers[acs_play_search_enterprise_server].timeout | default(omit) }}"
       when: acs_is_enterprise
   post_tasks:
     - name: Update installation status file with Enterprise Search
@@ -732,6 +743,7 @@
         sync_zip_checksum: "{{ acs_play_sync_zip_checksum }}"
         sync_zip_username: "{{ artifact_servers[acs_play_sync_server].username }}"
         sync_zip_password: "{{ artifact_servers[acs_play_sync_server].password }}"
+        sync_zip_timeout: "{{ artifact_servers[acs_play_sync_server].timeout | default(omit) }}"
         sync_jdbc_driver_class: "{{ acs_play_sync_db_driver }}"
         sync_jdbc_driver_version: "{{ acs_play_sync_jdbc_driver_version }}"
         sync_jdbc_driver_url: "{{ acs_play_sync_jdbc_driver_url }}"
