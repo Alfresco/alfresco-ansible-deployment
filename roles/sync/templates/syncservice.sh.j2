@@ -84,7 +84,7 @@ if [ $SYNC_VERBOSE_OUTPUT = true ]; then
 SUPPRESS_OUTPUT_CMD="";
 fi
 
-START_CMD="cd $JAR_LOCATION;$JAVA_HOME/bin/java $JMX_CONF $JAVA_OPTS -cp $DB_CONNECTORS_FOLDER/*:$SYNC_JAR_FILE org.alfresco.service.sync.dropwizard.SyncService server $SYNC_JAR_CONFIG_YML_LOCATION  $SUPPRESS_OUTPUT_CMD &"
+START_CMD="cd $JAR_LOCATION;$JAVA_HOME/bin/java $JMX_CONF -Dsync.cluster.enabled={{ sync_cluster_enabled | bool | lower }} $JAVA_OPTS -cp $DB_CONNECTORS_FOLDER/*:$SYNC_JAR_FILE org.alfresco.service.sync.dropwizard.SyncService server $SYNC_JAR_CONFIG_YML_LOCATION  $SUPPRESS_OUTPUT_CMD &"
 STOP_CMD="cd $JAR_LOCATION;$JAVA_HOME/bin/java $JMX_SECURITY_CONF $JAVA_OPTS -cp $SYNC_JAR_FILE org.alfresco.service.sync.SyncServiceShutdown --stop $SUPPRESS_OUTPUT_CMD"
 
 CUR_USER=$(whoami)
