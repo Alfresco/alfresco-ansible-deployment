@@ -17,7 +17,6 @@ repository_fqdn_alfresco: ""
 
 repository_artifact_username: null
 repository_artifact_password: null
-repository_artifact_timeout: 120
 
 repository_acs_is_enterprise: true
 repository_index_type: noindex
@@ -29,7 +28,6 @@ repository_acs_archive_url: "{{ repository_acs_repository }}/{{ repository_acs_a
 repository_acs_archive_checksum: "sha1:{{ repository_acs_archive_url }}.sha1"
 repository_acs_artifact_username: "{{ repository_artifact_username }}"
 repository_acs_artifact_password: "{{ repository_artifact_password }}"
-repository_acs_artifact_timeout: "{{ repository_artifact_timeout }}"
 
 repository_db_url: ""
 
@@ -43,7 +41,6 @@ repository_api_explorer_archive_url: "{{ repository_api_explorer_repository }}/{
 repository_api_explorer_archive_checksum: "sha1:{{ repository_api_explorer_archive_url }}.sha1"
 repository_api_explorer_artifact_username: "{{ repository_artifact_username }}"
 repository_api_explorer_artifact_password: "{{ repository_artifact_password }}"
-repository_api_explorer_artifact_timeout: "{{ repository_artifact_timeout }}"
 
 repository_extra_war_downloads: []
 

@@ -62,7 +62,7 @@
         owner: "{{ username }}"
         group: "{{ group_name }}"
         mode: "0644"
-        timeout: "{{ transformers_pdf_archive_timeout }}"
+        timeout: "{{ transformers_pdf_archive_timeout | default(omit) }}"
 
     - name: Extract alfresco-pdf-renderer-linux.tgz
       ansible.builtin.unarchive:
@@ -81,7 +81,7 @@
         owner: "{{ username }}"
         group: "{{ group_name }}"
         mode: 'u=rwx,g=rwx,o=rx'
-        timeout: "{{ transformers_aio_archive_timeout }}"
+        timeout: "{{ transformers_aio_archive_timeout | default(omit) }}"
 
     - name: Create log file with correct permissions
       ansible.builtin.file:

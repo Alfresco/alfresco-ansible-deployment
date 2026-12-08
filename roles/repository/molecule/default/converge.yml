@@ -27,3 +27,5 @@
         repository_artifact_password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
         repository_acs_repository: "{{ acs_play_repository_acs_repository }}"
         repository_api_explorer_repository: "{{ acs_play_repository_api_explorer_repository }}"
+        repository_acs_artifact_timeout: "{{ artifact_servers[acs_play_repository_acs_server].timeout | default(omit) }}"
+        repository_api_explorer_artifact_timeout: "{{ artifact_servers[acs_play_repository_api_explorer_server].timeout | default(omit) }}"
