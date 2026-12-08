@@ -14,7 +14,6 @@ sync_environment:
     - -Xms512m
     - -Xmx2g
     - $JAVA_OPTS
-# Sync 5.4.0 crashes at startup once it forms a cluster
 sync_cluster_enabled: false
 sync_jmx_config_remote_enabled: false
 sync_jmx_config_remote_port: 50800
