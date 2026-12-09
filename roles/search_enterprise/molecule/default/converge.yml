@@ -1,9 +1,6 @@
 ---
 - name: Converge
   hosts: all
-  vars:
-    molecule_nexus_username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
-    molecule_nexus_password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
   tasks:
     - name: "Include activemq"
       ansible.builtin.include_role:
@@ -17,8 +14,8 @@
       ansible.builtin.include_role:
         name: "sfs"
       vars:
-        sfs_archive_username: "{{ molecule_nexus_username }}"
-        sfs_archive_password: "{{ molecule_nexus_password }}"
+        sfs_archive_username: "{{ artifact_servers[acs_play_sfs_server].username }}"
+        sfs_archive_password: "{{ artifact_servers[acs_play_sfs_server].password }}"
         sfs_repository: "{{ acs_play_sfs_repository }}"
 
     - name: "Include transformers"
@@ -29,13 +26,17 @@
         transformers_pdf_repository: "{{ acs_play_transformers_pdf_repository }}"
         transformers_imagemagick_repository: "{{ acs_play_transformers_imagemagick_repository }}"
         transformers_aio_repository: "{{ acs_play_transformers_aio_repository }}"
+        transformers_libreoffice_archive_timeout: "{{ artifact_servers.archive.timeout }}"
+        transformers_pdf_archive_timeout: "{{ artifact_servers[acs_play_transformers_pdf_server].timeout | default(omit) }}"
+        transformers_imagemagick_timeout: "{{ artifact_servers.archive.timeout }}"
+        transformers_aio_archive_timeout: "{{ artifact_servers[acs_play_transformers_aio_server].timeout | default(omit) }}"
 
     - name: "Include t-router"
       ansible.builtin.include_role:
         name: "trouter"
       vars:
-        trouter_archive_username: "{{ molecule_nexus_username }}"
-        trouter_archive_password: "{{ molecule_nexus_password }}"
+        trouter_archive_username: "{{ artifact_servers[acs_play_trouter_server].username }}"
+        trouter_archive_password: "{{ artifact_servers[acs_play_trouter_server].password }}"
         trouter_repository: "{{ acs_play_trouter_repository }}"
 
     - name: "Include search_enterprise"
@@ -43,6 +44,7 @@
         name: "search_enterprise"
       vars:
         elasticsearch_host: "{{ ansible_hostname }}"
-        search_enterprise_zip_username: "{{ molecule_nexus_username }}"
-        search_enterprise_zip_password: "{{ molecule_nexus_password }}"
+        search_enterprise_zip_username: "{{ artifact_servers[acs_play_search_enterprise_server].username }}"
+        search_enterprise_zip_password: "{{ artifact_servers[acs_play_search_enterprise_server].password }}"
+        search_enterprise_zip_timeout: "{{ artifact_servers[acs_play_search_enterprise_server].timeout | default(omit) }}"
         search_enterprise_repository: "{{ acs_play_search_enterprise_repository }}"

@@ -5,7 +5,7 @@
 acs_play_known_urls: []
 acs_play_major_version: 26
 
-acs_play_default_java_version: 17.0.20+8
+acs_play_default_java_version: 17.0.21+9
 
 artifacts_repositories:
   enterprise:
@@ -56,6 +56,7 @@ artifact_servers:
     enterprise_releases: "{{ nexus_repository.enterprise_releases }}"
     username: "{{ nexus_user }}"
     password: "{{ nexus_password }}"
+    timeout: 120
   cloudsmith:
     releases: "{{ cloudsmith_repository.releases }}"
     enterprise_releases: "{{ cloudsmith_repository.enterprise_releases }}"

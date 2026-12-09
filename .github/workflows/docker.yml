@@ -33,6 +33,11 @@ on:
         description: runner to use for the job
         required: false
         default: ubuntu-latest
+      cloudsmith_auth:
+        type: boolean
+        description: log in to Cloudsmith over OIDC (the caller must grant id-token write)
+        required: false
+        default: false
       gh_app_client_id:
         type: string
         description: GitHub App client id used to mint the DTAS clone token
@@ -106,6 +111,12 @@ jobs:
           repositories: |
             alfresco-deployment-test-automation-scripts
           permission-contents: read
+
+      - name: Authenticate to Cloudsmith
+        if: inputs.cloudsmith_auth
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@ad8cc4176bd3bb67d9dac15a6525a242ad1350ff # v19.18.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
 
       - name: Run tests
         env:

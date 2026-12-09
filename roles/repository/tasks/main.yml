@@ -92,6 +92,7 @@
         dest: "{{ repository_content_folder }}/web-server/webapps/api-explorer.war"
         url_username: "{{ repository_api_explorer_artifact_username }}"
         url_password: "{{ repository_api_explorer_artifact_password }}"
+        timeout: "{{ repository_api_explorer_artifact_timeout | default(omit) }}"
   when: repository_api_explorer_enabled
 
 - name: Download war files
@@ -106,6 +107,7 @@
     owner: "{{ username }}"
     group: "{{ group_name }}"
     mode: "0644"
+    timeout: "{{ item.timeout | default(omit) }}"
   register: repository_war_download_result
   async: 900
   no_log: true
@@ -123,6 +125,7 @@
     url_password: "{{ repository_acs_artifact_password }}"
     checksum: "{{ repository_acs_archive_checksum }}"
     mode: "0644"
+    timeout: "{{ repository_acs_artifact_timeout | default(omit) }}"
   register: repository_distribution_download_result
   async: 1800
   poll: 0
@@ -141,6 +144,7 @@
     mode: 'u=rw,g=r,o=r'
     url_username: "{{ item.url_username }}"
     url_password: "{{ item.url_password }}"
+    timeout: "{{ item.timeout | default(omit) }}"
   register: repository_amp_download_result
   async: 900
   when: item.enabled | default(true) # when adding additional amp no need to specify enabled
@@ -451,7 +455,7 @@
       {{
         (repository_amp_downloads + repository_extra_amp_downloads)
         | map('dict2items')
-        | map('rejectattr', 'key', 'match', 'url_(username|password)')
+        | map('rejectattr', 'key', 'match', '(url_username|url_password|timeout)$')
         | map('items2dict')
         | to_json
         | hash('sha256')

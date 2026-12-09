@@ -15,6 +15,10 @@
         transformers_pdf_repository: "{{ acs_play_transformers_pdf_repository }}"
         transformers_imagemagick_repository: "{{ acs_play_transformers_imagemagick_repository }}"
         transformers_aio_repository: "{{ acs_play_transformers_aio_repository }}"
+        transformers_libreoffice_archive_timeout: "{{ artifact_servers.archive.timeout }}"
+        transformers_pdf_archive_timeout: "{{ artifact_servers[acs_play_transformers_pdf_server].timeout | default(omit) }}"
+        transformers_imagemagick_timeout: "{{ artifact_servers.archive.timeout }}"
+        transformers_aio_archive_timeout: "{{ artifact_servers[acs_play_transformers_aio_server].timeout | default(omit) }}"
     - name: Flush Handlers
       ansible.builtin.meta: flush_handlers
     - name: "Include trouter"
@@ -25,6 +29,6 @@
           JAVA_OPTS:
             - -Xms800m
             - -Xmx900m
-        trouter_archive_username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
-        trouter_archive_password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
+        trouter_archive_username: "{{ artifact_servers[acs_play_trouter_server].username }}"
+        trouter_archive_password: "{{ artifact_servers[acs_play_trouter_server].password }}"
         trouter_repository: "{{ acs_play_trouter_repository }}"

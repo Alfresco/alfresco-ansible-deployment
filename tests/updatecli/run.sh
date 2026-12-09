@@ -34,7 +34,7 @@ check() {
 for version_file in .github/updatecli/updatecli_maven_*_values.yml; do
   export NEXUS_USERNAME=nexus-user NEXUS_PASSWORD=nexus-pass
   unset CLOUDSMITH_USERNAME CLOUDSMITH_API_KEY
-  check "archive $version_file" "$archive_repo" "$(render -v "$version_file")"
+  check "archive $version_file" "$archive_repo" "$(render -v "$version_file" -v tests/updatecli/archive.yml)"
 
   export CLOUDSMITH_USERNAME=cloudsmith-user CLOUDSMITH_API_KEY=cloudsmith-key
   unset NEXUS_USERNAME NEXUS_PASSWORD

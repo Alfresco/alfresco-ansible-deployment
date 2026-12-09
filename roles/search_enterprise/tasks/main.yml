@@ -10,6 +10,7 @@
     mode: "0644"
     url_username: "{{ search_enterprise_zip_username | default(omit) }}"
     url_password: "{{ search_enterprise_zip_password | default(omit) }}"
+    timeout: "{{ search_enterprise_zip_timeout | default(omit) }}"
 
 - name: Install & configure Search services
   become: true

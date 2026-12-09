@@ -13,6 +13,7 @@
     url_username: "{{ sync_zip_username | default(omit) }}"
     url_password: "{{ sync_zip_password | default(omit) }}"
     mode: "0644"
+    timeout: "{{ sync_zip_timeout | default(omit) }}"
 
 - name: Extract Sync service to {{ sync_home }}
   ansible.builtin.unarchive:

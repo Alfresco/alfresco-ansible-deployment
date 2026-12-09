@@ -1,5 +1,5 @@
 ---
-sync_version: 5.3.7
+sync_version: 5.4.0
 sync_artifact_name: sync-dist-6.x
 sync_zip_url: >-
   https://artifacts.alfresco.com/nexus/content/groups/private/org/alfresco/services/sync/{{ sync_artifact_name }}/{{ sync_version }}/{{ sync_artifact_name }}-{{ sync_version }}.zip
@@ -14,6 +14,7 @@ sync_environment:
     - -Xms512m
     - -Xmx2g
     - $JAVA_OPTS
+sync_cluster_enabled: false
 sync_jmx_config_remote_enabled: false
 sync_jmx_config_remote_port: 50800
 sync_jmx_config_remote_rmi_port: 50801
