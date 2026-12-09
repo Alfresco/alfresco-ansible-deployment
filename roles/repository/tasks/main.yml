@@ -455,7 +455,7 @@
       {{
         (repository_amp_downloads + repository_extra_amp_downloads)
         | map('dict2items')
-        | map('rejectattr', 'key', 'match', 'url_(username|password)')
+        | map('rejectattr', 'key', 'match', '(url_username|url_password|timeout)$')
         | map('items2dict')
         | to_json
         | hash('sha256')

@@ -84,3 +84,10 @@ argument_specs:
         required: false
         description: |
           The password to connect to the database
+      sync_cluster_enabled:
+        type: bool
+        required: false
+        default: false
+        description: |
+          Whether Sync Service instances form a Hazelcast cluster. Sync 5.4.0
+          fails to start when it forms one, so this stays off by default.

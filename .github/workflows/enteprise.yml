@@ -127,6 +127,11 @@ jobs:
             sudo apparmor_parser -R /etc/apparmor.d/unix-chkpwd 2>/dev/null || true
           fi
 
+      - name: Authenticate to Cloudsmith
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@ad8cc4176bd3bb67d9dac15a6525a242ad1350ff # v19.18.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
+
       - name: Run tests
         env:
           MOLECULE_ROLE_IMAGE: ${{ matrix.molecule_distro.image }}
@@ -177,6 +182,7 @@ jobs:
       dtas_additional_params: ${{ matrix.runner == 'ubuntu-24.04-arm' && '-k "not test_transformation and not test_get_sync and not test_get_ended_sync and not test_search_document_content"' || '-k "not test_search_document_content"' }}
       runner: ${{ matrix.runner }}
       gh_app_client_id: ${{ vars.GH_APP_ENGINEERING_RO_CLIENT_ID }}
+      cloudsmith_auth: true
     secrets:
       nexus_username: ${{ secrets.NEXUS_USERNAME_READ_ONLY }}
       nexus_password: ${{ secrets.NEXUS_PASSWORD_READ_ONLY }}
@@ -235,6 +241,11 @@ jobs:
         with:
           # avoid auth conflict when cloning DTAS during verify step
           persist-credentials: false
+
+      - name: Authenticate to Cloudsmith
+        uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@ad8cc4176bd3bb67d9dac15a6525a242ad1350ff # v19.18.0
+        with:
+          oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
 
       - name: Run tests on push
         timeout-minutes: 185

@@ -11,6 +11,6 @@
             - -Xms128m
             - -Xmx900m
             - $JAVA_OPTS
-        sfs_archive_username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
-        sfs_archive_password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
+        sfs_archive_username: "{{ artifact_servers[acs_play_sfs_server].username }}"
+        sfs_archive_password: "{{ artifact_servers[acs_play_sfs_server].password }}"
         sfs_repository: "{{ acs_play_sfs_repository }}"

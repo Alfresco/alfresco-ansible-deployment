@@ -29,6 +29,6 @@
           JAVA_OPTS:
             - -Xms800m
             - -Xmx900m
-        trouter_archive_username: "{{ lookup('env', 'NEXUS_USERNAME') }}"
-        trouter_archive_password: "{{ lookup('env', 'NEXUS_PASSWORD') }}"
+        trouter_archive_username: "{{ artifact_servers[acs_play_trouter_server].username }}"
+        trouter_archive_password: "{{ artifact_servers[acs_play_trouter_server].password }}"
         trouter_repository: "{{ acs_play_trouter_repository }}"
