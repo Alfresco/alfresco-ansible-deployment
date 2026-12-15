@@ -104,8 +104,8 @@ ACS 7.x onward.
 | All-In-One T-Engine | 5.5.0                       | 5.5.0           | 5.5.0           |
 | AOS                 | 3.5.0                       | 3.4.2           | 3.4.1           |
 | Google Docs         | 5.0.0                       | 5.0.0           | 4.1.1           |
-| Digital Workspace   | 9.0.0 (n/a)                 | 9.0.0           | 9.0.0           |
-| Control Center      | 12.0.0                      | 12.0.0          | 12.0.0          |
+| Digital Workspace   | 9.0.3 (n/a)                 | 9.0.3           | 9.0.3           |
+| Control Center      | 12.0.3                      | 12.0.3          | 12.0.3          |
 | Transform Router    | 4.5.0 (n/a)                 | 4.5.0           | 4.5.0           |
 | Shared File Store   | 4.5.0 (n/a)                 | 4.5.0           | 4.5.0           |
 | Sync Service        | 5.4.0 (n/a)                 | 5.4.0           | 5.4.0           |
