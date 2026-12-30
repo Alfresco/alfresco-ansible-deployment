@@ -10,10 +10,10 @@ jmespath = "==1.1.0"
 
 [dev-packages]
 ansible-lint = "==26.11.1"
-molecule = "==26.11.1"
+molecule = "==26.12.0"
 molecule-plugins = {extras = ["docker","ec2"], version = "26.11.0"}
 boto3 = ">=1.39.13"
 
 pytest = ">=9.2.0"
-pytest-testinfra = ">=8.1.0"
+pytest-testinfra = ">=11.0.0"
 pyhamcrest = ">=2.1.0"
